@@ -18,11 +18,11 @@ CFET2 的 HTTP 通信模块。它将 HTTP 请求映射为本地 `Hub` 资源访�
 
 ## 快速开始
 
-安装依赖：
+HTTP 模块 `1.1.4` 依赖 `CFET2Core 3.3.1` 和 `MessagePack 3.1.12`。使用以下命令安装正式包。
 
 ```powershell
-dotnet add package CFET2Core --version 3.3.0
-dotnet add package Jtext103.CFET2.HTTPCommunicationModule --version 1.1.3
+dotnet add package CFET2Core --version 3.3.1
+dotnet add package Jtext103.CFET2.HTTPCommunicationModule --version 1.1.4
 ```
 
 注册并启动模块：
@@ -48,6 +48,8 @@ host.MyHub.StartCommunication();
 
 ## 构建与发布
 
-当前 `.gitlab-ci.yml` 在默认分支执行版本更新、Release 测试、构建和打包，并在 publish 阶段推送 NuGet。Core、HTTP、WebSocket、MQTT 按此顺序处理依赖，先确认所需 Core 包可还原，再更新下游固定包版本。
+默认分支的 GitLab `versionBuild` 任务负责版本处理、Release 测试、构建和打包。GitLab 的 `publish` 任务把包交给共享 GitHub 发布仓库并等待结果。GitHub Actions 通过 NuGet Trusted Publishing 上传至 NuGet.org，并将结果回传 GitLab。 [GitLab 流水线配置](.gitlab-ci.yml) · [发布脚本](ci/publish-via-github.sh)
 
-提交说明末尾的 `-a` 升主版本并清零次版本和修订号，`-b` 升次版本并清零修订号；没有这两个末尾标记时升修订号。独立的 `-notest` 标记跳过测试，但仍执行构建、打包和发布；组合示例为 `发布更新 -notest -b`。CI 默认遍历仓库内测试项目，执行 `dotnet test --configuration Release`；没有配置真实 Broker 开关和工具时，不能将流水线通过视为 MQTT 网络集成验证通过。
+默认递增补丁版本。提交说明末尾的 `-a` 或 `-b` 分别递增主版本或次版本，并将低位版本归零。`-sameversion` 使用当前版本并省略版本回写。`-notest` 跳过测试，构建、打包和发布继续执行。仅更新文档时可用 `[skip ci]` 跳过流水线。
+
+更新 Core 依赖前先确认目标 Core 包能从 NuGet.org 还原。HTTP 模块发布并可还原后，CFET2App 再更新包引用和运行产物。
