@@ -53,3 +53,13 @@ host.MyHub.StartCommunication();
 默认递增补丁版本。提交说明末尾的 `-a` 或 `-b` 分别递增主版本或次版本，并将低位版本归零。`-sameversion` 使用当前版本并省略版本回写。`-notest` 跳过测试，构建、打包和发布继续执行。仅更新文档时可用 `[skip ci]` 跳过流水线。
 
 更新 Core 依赖前先确认目标 Core 包能从 NuGet.org 还原。HTTP 模块发布并可还原后，CFET2App 再更新包引用和运行产物。
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。
+
+## 如何引用
+
+如果您在研究中使用了 [CFET2 HTTP 通信模块](https://github.com/jtext-103/HTTPCommunicationModule)，请在论文中注明组件名称、版本和仓库地址，并引用以下介绍 CFET 框架的论文。
+
+Wei Zheng, Yuxing Wang, Ming Zhang, Zhou Yang, Yuan Pan. Designing CODAC system for tokamaks using web technology. *Fusion Engineering and Design*, 146 (2019), 2379–2383. [DOI: 10.1016/j.fusengdes.2019.03.195](https://doi.org/10.1016/j.fusengdes.2019.03.195)
